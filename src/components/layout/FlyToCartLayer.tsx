@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Heart, PawPrint, ShoppingBag } from "lucide-react";
+import { useExperienceMotion } from "@/lib/experienceMotion";
 import {
   FLY_EVENT,
   PAW_EVENT,
@@ -20,13 +21,18 @@ interface ActiveFlight extends FlyToCartPayload {
 const BURST_ANGLES = [-75, -40, -10, 20, 55, 85];
 
 export function FlyToCartLayer() {
+  const reduced = useExperienceMotion();
   const [flights, setFlights] = useState<ActiveFlight[]>([]);
   const [bursts, setBursts] = useState<PawBurstPayload[]>([]);
 
   useEffect(() => {
+    const timers = new Set<ReturnType<typeof setTimeout>>();
+    const schedule = (callback:()=>void, delay:number) => {const timer=setTimeout(()=>{timers.delete(timer);callback();},delay);timers.add(timer);};
+    setFlights([]);setBursts([]);
     const onFly = (event: Event) => {
       const detail = (event as CustomEvent<FlyToCartPayload>).detail;
       if (!detail) return;
+      if (reduced) {triggerCartBump(detail.label);return;}
 
       const cartBtn = document.getElementById("navbar-cart-button");
       const cartRect = cartBtn?.getBoundingClientRect();
@@ -41,20 +47,21 @@ export function FlyToCartLayer() {
 
       setFlights((prev) => [...prev.slice(-6), flight]);
 
-      window.setTimeout(() => {
+      schedule(() => {
         triggerCartBump(detail.label);
       }, 560);
 
-      window.setTimeout(() => {
+      schedule(() => {
         setFlights((prev) => prev.filter((item) => item.id !== flight.id));
       }, 720);
     };
 
     const onPaw = (event: Event) => {
+      if (reduced) return;
       const detail = (event as CustomEvent<PawBurstPayload>).detail;
       if (!detail) return;
       setBursts((prev) => [...prev.slice(-5), detail]);
-      window.setTimeout(() => {
+      schedule(() => {
         setBursts((prev) => prev.filter((item) => item.id !== detail.id));
       }, 850);
     };
@@ -62,10 +69,11 @@ export function FlyToCartLayer() {
     window.addEventListener(FLY_EVENT, onFly);
     window.addEventListener(PAW_EVENT, onPaw);
     return () => {
+      timers.forEach(clearTimeout);
       window.removeEventListener(FLY_EVENT, onFly);
       window.removeEventListener(PAW_EVENT, onPaw);
     };
-  }, []);
+  }, [reduced]);
 
   return (
     <div

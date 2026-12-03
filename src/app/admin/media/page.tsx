@@ -7,8 +7,8 @@ import { Check, ChevronRight, ImagePlus, Images, Package, Search, UploadCloud } 
 import type { SiteContent } from "@/lib/siteContent";
 
 const locations = [
-  { key: "heroImage", name: "首頁第一張大照片", detail: "訪客一進網站最先看到", href: "/" },
-  { key: "shopImage", name: "商城形象照片", detail: "商城上方與首頁選物區", href: "/shop" },
+  { key: "heroImage", name: "首頁家庭介紹照片", detail: "首頁「一起把牠照顧好」區塊", href: "/#family-story" },
+  { key: "shopImage", name: "商城形象照片", detail: "選物本舖標題旁的照片", href: "/shop" },
   { key: "communityImage", name: "社群形象照片", detail: "首頁毛孩社群區", href: "/community" },
 ] as const;
 type Location = typeof locations[number]["key"];
@@ -97,6 +97,7 @@ export default function AdminMediaPage() {
 
   return <div className="mx-auto max-w-[1450px] pb-12">
     <h1 className="text-2xl font-bold text-[#302b26]">網站圖片</h1>
+    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#cbdce7] bg-[#e6f0f5] p-5 text-sm text-[#315f86]"><p>先選要更換的位置，再挑照片，右側確認後才會套用。</p><Link href="/admin/promotions" className="font-semibold underline underline-offset-4">首頁大幅活動廣告 →</Link></div>
 
     <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
       <div className="min-w-0 space-y-6">

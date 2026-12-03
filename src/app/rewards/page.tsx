@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { MemberClub } from "@/components/account/MemberClub";
 
 export const metadata: Metadata = {
-  title: "會員點數商店｜PURESPOT 日台生活工藝選物所",
+  title: "點數商店｜PURESPOT",
   description:
-    "每消費 NT$10 累積 1 點、結帳 1 點直接折抵現金 NT$1。提供每日節氣福引搖獎、隨箱鮮食試吃包、日台生活工藝器物與價值放大折價禮券換購。",
+    "查看可用點數，以點數兌換指定商品與優惠券，兌換前可查看等級限制與使用條件。",
 };
 
 export default function RewardsShopPage() {

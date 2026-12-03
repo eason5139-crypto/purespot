@@ -10,12 +10,13 @@ import { LiveSupportWidget } from "@/components/support/LiveSupportWidget";
 import type { SiteContent } from "@/lib/siteContent";
 import type { PublicAssistantSettings } from "@/lib/assistant";
 import { useSiteContentPreview } from "@/lib/useSiteContentPreview";
+import { MotionToggle } from "@/components/experience/ExperienceMotion";
 
 const FOOTER_CRAFT_LINKS = [
-  { no: "01", href: "/shop#bento-builder", label: "曲木旬食配餐盒" },
+  { no: "01", href: "/shop#bento-builder", label: "自選配餐盒" },
   { no: "02", href: "/care/compass", label: "選物羅盤提案" },
-  { no: "03", href: "/care/ingredients", label: "成分微距檢視" },
-  { no: "04", href: "/community#id-card-studio", label: "里民手形銘牌印製" },
+  { no: "03", href: "/care/ingredients", label: "成分放大鏡" },
+  { no: "04", href: "/community#id-card-studio", label: "毛孩數位收藏卡" },
   { no: "05", href: "/care/refill", label: "存糧週期預報" },
   { no: "06", href: "/care/missions", label: "探索集章手冊" },
 ] as const;
@@ -36,7 +37,7 @@ export function SiteChrome({
   if (isBackoffice) return <>{children}</>;
 
   return (
-    <div className="public-site">
+    <div className={`public-site experience-site route-${path.split("/")[1] || "home"}`}>
       <Navbar announcement={displayContent.announcement} assistant={assistant} />
       {children}
       <footer
@@ -48,18 +49,18 @@ export function SiteChrome({
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#d6c6b2] bg-[#fffaf2] px-3.5 py-1 text-xs font-semibold text-[#935941]">
                 <PawPrint size={13} />
-                PURESPOT ・ 日台生活工藝毛孩道具店
+                PURESPOT 毛孩日常選物
               </div>
               <p className="editorial-title mt-3 text-lg font-bold text-[#302b26]">
                 {displayContent.footerTagline}
               </p>
               <p className="mt-2 text-xs leading-6 text-[#786b5e]">
-                從每日第一口看得出產地的真實鮮肉主糧，到貼合台灣居家的清潔與互動器物。我們把繁複的營養檢驗資料整理成清晰手記，陪伴每位飼主安穩照護家人。
+                把認真照顧的心意，變成每天的選擇。
               </p>
             </div>
             <div>
               <p className="text-[11px] font-bold tracking-[0.18em] text-[#935941] uppercase">
-                WORKSHOP INDEX ・ 互動工藝角落
+                想找的功能，就在這裡。
               </p>
               <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs font-medium">
                 {FOOTER_CRAFT_LINKS.map((item) => (
@@ -77,13 +78,9 @@ export function SiteChrome({
               </div>
             </div>
             <div className="craft-letterpress rounded-2xl p-4">
-              <p className="flex items-center gap-1.5 text-xs font-bold text-[#4e6752]">
-                <Sparkles size={14} />
-                海島濕氣・食材保存手記
-              </p>
-              <p className="mt-2 text-xs leading-5 text-[#6b5e52]">
-                台灣四時相對濕度偏高，主食與凍乾開封後請排氣壓緊雙軌夾鏈並置於乾燥陰涼處，建議於 30 至 45 日內鮮食完畢。
-              </p>
+              <p className="flex items-center gap-1.5 text-sm font-semibold"><Sparkles size={16} />一起過喜歡的日常</p>
+              <div className="footer-social"><Link href="/community/connect?platform=instagram">Instagram</Link><Link href="/community/connect?platform=line">LINE</Link></div>
+              <MotionToggle />
             </div>
           </div>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs leading-6 text-[#7c6f63]">

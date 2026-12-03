@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminWorkspaceHeader } from "@/components/admin/AdminWorkspaceHeader";
 import { getAdminSession } from "@/server/adminAuth";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="admin-shell flex min-h-screen bg-[#f8f5ef] text-[#302b26]">
       <AdminSidebar adminUsername={admin.username} />
       <div className="flex-1 flex flex-col min-w-0 pt-14 lg:pt-0">
+        <AdminWorkspaceHeader />
         <main id="main-content" className="flex-1 p-6 lg:p-8 overflow-auto">
           {children}
         </main>

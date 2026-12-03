@@ -19,7 +19,11 @@ import {
   ScanSearch,
   CalendarDays,
   Sparkles,
+  Menu,
+  Ticket,
+  HeartHandshake,
 } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { usePetContextStore, useActivePet } from "@/store/usePetContextStore";
 import { useCartStore } from "@/store/useCartStore";
 import { useUiStore } from "@/store/useUiStore";
@@ -62,21 +66,23 @@ export function Navbar({ announcement, assistant }: { announcement: string; assi
 
   const [cartBumping, setCartBumping] = useState(false);
   const [bumpLabel, setBumpLabel] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  useEffect(() => setMobileOpen(false), [path]);
 
   useEffect(() => {
+    let bumpTimer: number | undefined;
+    let labelTimer: number | undefined;
     const onBump = (event: Event) => {
       const detail = (event as CustomEvent<{ label?: string }>).detail;
       setCartBumping(true);
       setBumpLabel(detail?.label ? `已納入購物籃：${detail.label}` : "+1 納入購物籃");
-      const t1 = window.setTimeout(() => setCartBumping(false), 600);
-      const t2 = window.setTimeout(() => setBumpLabel(null), 1900);
-      return () => {
-        window.clearTimeout(t1);
-        window.clearTimeout(t2);
-      };
+      window.clearTimeout(bumpTimer);
+      window.clearTimeout(labelTimer);
+      bumpTimer = window.setTimeout(() => setCartBumping(false), 600);
+      labelTimer = window.setTimeout(() => setBumpLabel(null), 1900);
     };
     window.addEventListener(CART_BUMP_EVENT, onBump);
-    return () => window.removeEventListener(CART_BUMP_EVENT, onBump);
+    return () => {window.removeEventListener(CART_BUMP_EVENT, onBump);window.clearTimeout(bumpTimer);window.clearTimeout(labelTimer);};
   }, []);
 
   return (
@@ -126,11 +132,11 @@ export function Navbar({ announcement, assistant }: { announcement: string; assi
                     : "text-[#5e544a] hover:bg-[#f9f3eb] hover:text-[#315f86]"
                 }`}
               >
-                <span>{link.label}</span>
+                <span className="relative z-10">{link.label}</span>
                 {active && (
                   <motion.span
                     layoutId="nav-indicator"
-                    className="absolute inset-x-3 -bottom-2 h-0.5 rounded-full bg-[#315f86]"
+                    className="nav-active-fill absolute inset-0 rounded-full"
                   />
                 )}
               </Link>
@@ -254,10 +260,13 @@ export function Navbar({ announcement, assistant }: { announcement: string; assi
                 <DropdownMenuSub><DropdownMenuSubTrigger className="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm outline-none focus:bg-[#edf3f6] data-[state=open]:bg-[#edf3f6]"><Compass size={16}/>照顧工具<ChevronDown size={14} className="ml-auto -rotate-90"/></DropdownMenuSubTrigger><DropdownMenuSubContent className="z-50 max-h-[70vh] min-w-52 overflow-y-auto rounded-2xl border border-[#d3e0e7] bg-white p-2 text-[#18344c] shadow-xl" sideOffset={6}>{[["/care/compass","選物羅盤"],["/care/ingredients","成分放大鏡"],["/care/packing","旅前打包桌"],["/care/selection","選物實驗室"],["/care/feeding","一日餵食時鐘"],["/care/refill","存糧週期預報"],["/care/transition","七日換糧陪跑"],["/care/missions","探索任務手冊"],["/health","毛孩健康手札"]].map(([href,label])=><DropdownMenuItem key={href} asChild><Link href={href!}>{label}</Link></DropdownMenuItem>)}</DropdownMenuSubContent></DropdownMenuSub>
                 <DropdownMenuItem asChild><Link href="/account?tab=tasks"><Check size={16}/>簽到與任務</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link href="/account?tab=games"><Sparkles size={16}/>遊戲室</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/account?tab=membership"><Sparkles size={16}/>會員權益</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/account?tab=tickets"><Ticket size={16}/>我的票券</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/account?tab=family"><HeartHandshake size={16}/>家庭共買</Link></DropdownMenuItem>
                 {authUser&&<DropdownMenuItem asChild><Link href="/account?tab=support"><User size={16}/>客服紀錄</Link></DropdownMenuItem>}
                 <DropdownMenuItem asChild><Link href="/transparency"><ScanSearch size={16} />成分與批次資料</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link href="/health"><PawPrint size={16} />毛孩健康手札</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link href="/autoship"><CalendarDays size={16} />定期配糧</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/autoship"><CalendarDays size={16} />定期配送</Link></DropdownMenuItem>
                 <DropdownMenuSeparator />
                 {authUser && <DropdownMenuItem
                   onSelect={() => void logout()}
@@ -268,10 +277,14 @@ export function Navbar({ announcement, assistant }: { announcement: string; assi
                 </DropdownMenuItem>}
               </DropdownMenuContent>
             </DropdownMenu>
+          <button type="button" className="mobile-nav-trigger lg:hidden" aria-label="開啟網站選單" onClick={() => setMobileOpen(true)}><Menu size={22} /></button>
         </div>
       </div>
-      <nav aria-label="行動版主要導覽" className="page-shell grid grid-cols-5 gap-0.5 border-t border-[#edf1f1] py-2 lg:hidden">{links.map((link) => <Link key={link.href} href={link.href}
-        aria-current={path === link.href ? "page" : undefined} className={`whitespace-nowrap rounded-full px-0.5 py-2 text-center text-[11px] min-[400px]:text-xs font-medium ${path === link.href ? "bg-[#e5eef3] text-[#315f86]" : "text-[#4f6574]"}`}>{link.label}</Link>)}</nav>
+      <Dialog open={mobileOpen} onOpenChange={setMobileOpen}><DialogContent className="mobile-site-navigation">
+        <DialogTitle>想去逛哪裡？</DialogTitle><DialogDescription>選物、回饋和毛孩的日常，都在這裡。</DialogDescription>
+        <nav aria-label="行動版主要導覽">{links.map((link,i) => <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} aria-current={path === link.href ? "page" : undefined}><span>0{i+1}</span>{link.label}<ChevronDown size={17} className="-rotate-90" /></Link>)}</nav>
+        <div className="mobile-nav-account"><Link href="/account" onClick={() => setMobileOpen(false)}>我的帳戶</Link><Link href="/account?tab=tasks" onClick={() => setMobileOpen(false)}>簽到與任務</Link><Link href="/account?tab=games" onClick={() => setMobileOpen(false)}>遊戲室</Link></div>
+      </DialogContent></Dialog>
     </header>
   );
 }

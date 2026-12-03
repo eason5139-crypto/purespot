@@ -49,7 +49,7 @@ export function AdminSidebar({ adminUsername }: { adminUsername: string }) {
     <>
       {groups.map((group) => (
         <div key={group.title} className="mb-6">
-          <p className="px-3 pb-2 text-[11px] font-bold tracking-[.14em] text-[#935941]">{group.title}</p>
+          <p className="px-3 pb-2 text-[11px] font-bold tracking-[.1em] text-[#69879b]">{group.title}</p>
           <div className="space-y-1">
             {group.links.map((item) => {
               const active = path === item.href || path.startsWith(`${item.href}/`) ||
@@ -60,10 +60,10 @@ export function AdminSidebar({ adminUsername }: { adminUsername: string }) {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors ${
+                  className={`admin-nav-link flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors ${
                     active
-                      ? "bg-[#935941] text-white shadow-sm font-semibold"
-                      : "text-[#5e544a] hover:bg-[#f5ede3] hover:text-[#302b26]"
+                      ? "bg-[#18344c] text-white shadow-sm font-semibold"
+                      : "text-[#627c8e] hover:bg-[#e7eff4] hover:text-[#18344c]"
                   }`}
                 >
                   <item.icon size={17} />

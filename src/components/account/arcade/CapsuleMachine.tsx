@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useExperienceMotion } from "@/lib/experienceMotion";
 import { PawPrint } from "lucide-react";
 import type { ArcadeOutcome } from "@/lib/arcade";
 import type { GamePhase } from "./LuckyWheel";
@@ -75,7 +75,7 @@ export function CapsuleMachine({ phase, outcome, cost, disabled, onPlay, onSettl
   phase: GamePhase; outcome: ArcadeOutcome | null; cost: number; disabled: boolean;
   onPlay: () => void; onSettled: () => void; onDrop: () => void;
 }) {
-  const reduce = useReducedMotion(), [opened, setOpened] = useState(false);
+  const reduce = useExperienceMotion(), [opened, setOpened] = useState(false);
   const callbacks = useRef({ onSettled, onDrop }); callbacks.current = { onSettled, onDrop };
   useEffect(() => {
     if (phase === "running") setOpened(false);
@@ -90,13 +90,13 @@ export function CapsuleMachine({ phase, outcome, cost, disabled, onPlay, onSettl
     <div className="capsule-machine">
       <div className="machine-cap"><i /><span>毛孩扭蛋</span><i /></div>
       <div className="machine-globe">
-        <div className="machine-inner-light" /><CapsuleBalls active={phase === "running"} reduce={!!reduce} />
+        <div className="machine-inner-light" /><CapsuleBalls active={phase === "running" || (phase === "settling" && !opened)} reduce={reduce} />
         <div className="globe-shine" /><div className="globe-rim" />
         <span className="globe-emblem"><PawPrint size={31} /><small>GOOD LUCK</small></span>
       </div>
       <div className="machine-body">
         <div className="machine-plaque"><PawPrint size={13} />PURESPOT</div>
-        <div className="machine-coin-slot"><span />{cost} POINTS</div>
+        <div className="machine-coin-slot"><span />{cost} 點</div>
         <button type="button" className="machine-crank" onClick={onPlay} disabled={disabled} aria-label={`轉動扭蛋把手，使用 ${cost} 點`}><span /><i /></button>
         <div className="machine-chute"><div /></div>
         <div className="machine-screws"><i /><i /></div>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
+import { TiltSurface } from "@/components/experience/ExperienceMotion";
 import {
   ArrowRight,
   Award,
@@ -153,7 +154,7 @@ export function MemberExperience({
       )}
       {view === "membership" && (
         <>
-          <section className={`member-pass tier-${rule.code.toLowerCase()}`}>
+          <TiltSurface className={`member-pass tier-${rule.code.toLowerCase()}`} strength={3}>
             <div>
               <span className="member-level">
                 LEVEL {TIER_CODES.indexOf(rule.code) + 1} / 5
@@ -191,7 +192,7 @@ export function MemberExperience({
                   : `目前已達續等門檻 ${money(rule.retainNt)}；到期時會再次核對。`}
               </div>
             </div>
-          </section>
+          </TiltSurface>
           <section className="member-panel">
             <h2>五個等級，差別一次看懂。</h2>
             <div className="member-table-scroll">

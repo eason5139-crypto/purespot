@@ -13,6 +13,7 @@ type Device = keyof typeof devices;
 const pages = [{ path: "/", label: "首頁" }, { path: "/shop", label: "商城" }, { path: "/transparency", label: "透明資訊" }] as const;
 
 function previewTarget(section: string, field: keyof SiteContent | null) {
+  if (field === "heroImage" || field === "heroImageAlt") return {page:"/",anchor:"family-story",label:"首頁家庭照片"} as const;
   if (section === "benefits") return { page: "/", anchor: "our-approach", label: "品牌特色" } as const;
   if (section === "stories") {
     if (field?.startsWith("community")) return { page: "/", anchor: "community-story", label: "社群介紹" } as const;

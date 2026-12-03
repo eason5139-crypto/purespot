@@ -10,6 +10,7 @@ import { useCatalogStore } from "@/store/useCatalogStore";
 import { useCartStore } from "@/store/useCartStore";
 import { matchProduct } from "@/lib/matching";
 import { money } from "@/lib/utils";
+import { ScrollScene } from "@/components/experience/ExperienceMotion";
 type Plan = {
   id: string;
   revision: number;
@@ -93,7 +94,7 @@ export function AutoshipPlanner() {
             會員折扣與定期配送採較優惠者；點數回饋依目前等級。配送前可在這裡調整計畫。
           </p>
         </div>
-        <div className="relative min-h-72">
+        <ScrollScene className="relative min-h-72" depth={16}>
           <Image
             src="/images/campaigns/autoship-v3.webp"
             alt="PURESPOT 定期配送選物"
@@ -101,7 +102,7 @@ export function AutoshipPlanner() {
             sizes="(max-width:800px) 100vw,45vw"
             className="object-cover"
           />
-        </div>
+        </ScrollScene>
       </section>
       <section className="member-panel mt-8">
         <div className="flex flex-wrap items-center justify-between gap-4">

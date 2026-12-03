@@ -62,6 +62,8 @@ const stages: Record<string, string> = {
 };
 
 export default function CommunityPage() {
+  const [certificateOpen,setCertificateOpen]=useState(false);
+  useEffect(()=>{const openFromHash=()=>{if(location.hash==="#id-card-studio")setCertificateOpen(true);};openFromHash();window.addEventListener("hashchange",openFromHash);return()=>window.removeEventListener("hashchange",openFromHash);},[]);
   const user = useAuthStore((state) => state.user);
   const openAuth = useUiStore((state) => state.setAuthOpen);
   const savedPets = usePetContextStore((state) => state.allPets);
@@ -262,10 +264,10 @@ export default function CommunityPage() {
   return (
     <main
       id="main-content"
-      className="min-h-screen bg-[#faf6f0] pb-24 text-[#302b26]"
+      className="community-experience min-h-screen pb-24 text-[#18344c]"
     >
       {/* 街坊生活誌首屏 */}
-      <section className="overflow-hidden border-b border-[#e3d5c4] bg-[#f4ebe0]">
+      <section className="community-cover overflow-hidden border-b">
         <div className="page-shell grid min-h-[460px] items-center gap-10 py-12 lg:grid-cols-[.95fr_1.05fr]">
           <div>
             <p className="inline-flex items-center gap-1.5 rounded-full border border-[#dfd0be] bg-[#fffaf2] px-3.5 py-1 text-xs font-bold tracking-wider text-[#935941]">
@@ -281,7 +283,7 @@ export default function CommunityPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Button
                 onClick={writePost}
-                className="gap-2 bg-[#935941] px-6 text-white hover:bg-[#7d4934]"
+                className="gap-2 !rounded-full !bg-[#18344c] px-6 text-white hover:!bg-[#356f95]"
               >
                 <Plus size={17} />
                 分享毛孩日常
@@ -291,7 +293,7 @@ export default function CommunityPage() {
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-[#935941] bg-[#fffaf2] px-5 text-sm font-bold text-[#935941] shadow-[0_2px_0_#935941] hover:bg-[#fdf2e4]"
               >
                 <Award size={17} />
-                製作里民手形銘牌
+                製作毛孩收藏卡
               </a>
               <Link
                 href="/community/connect"
@@ -324,7 +326,7 @@ export default function CommunityPage() {
       </section>
 
       {/* 原創工藝體驗：台灣街坊毛孩・數位銅版雕花里民伴食認證書 */}
-      <DigitalCertificateStudio
+      <details className="page-shell community-certificate" open={certificateOpen} onToggle={event=>setCertificateOpen(event.currentTarget.open)}><summary>替牠留一張毛孩收藏卡</summary><DigitalCertificateStudio
         activePet={activePet}
         onUseInDiary={({ petName, title: honor, stamp, serialNo }) => {
           setTitle(
@@ -335,7 +337,7 @@ export default function CommunityPage() {
           );
           writePost();
         }}
-      />
+      /></details>
 
       <div className="page-shell pt-12">
 
@@ -490,7 +492,7 @@ export default function CommunityPage() {
           </p>
         )}
 
-        <div className="mt-8 grid items-start gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="community-feed mt-8">
           {posts.map((post) => {
             const localPats = patsMap[post.id] ?? 12;
             return (

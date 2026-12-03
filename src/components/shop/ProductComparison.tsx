@@ -23,11 +23,16 @@ export function ProductComparison({ products }: { products: Product[] }) {
     { label: "商品類型", value: (product: Product) => product.kind === "SUPPLIES" ? "用品與玩具" : "食物與點心" },
     { label: "規格重量", value: (product: Product) => product.kind === "SUPPLIES" ? "單件" : packageSize(product.bagGrams) },
     { label: "熱量", value: (product: Product) => product.kind !== "SUPPLIES" && product.kcalPer100g > 0 ? `${product.kcalPer100g} kcal / 100g` : "請參考商品資料" },
+    { label: "原料／材質", value: (product: Product) => product.ingredients.join("、") || "尚未提供" },
+    { label: "已知過敏原", value: (product: Product) => product.kind === "SUPPLIES" ? "不適用" : product.allergens.length ? product.allergens.join("、") : "未列出，請再確認完整標示" },
+    { label: "粗蛋白最低", value: (product: Product) => product.kind === "SUPPLIES" ? "不適用" : product.nutritionDataProvided === false ? "尚未提供" : `${product.proteinMin}%` },
+    { label: "水分最高", value: (product: Product) => product.kind === "SUPPLIES" ? "不適用" : product.nutritionDataProvided === false ? "尚未提供" : `${product.moistureMax}%` },
   ];
 
   return <>
-    <div className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-xl items-center gap-3 border border-[#d4bda9] bg-[#fffaf3]/95 p-3 shadow-[0_18px_45px_-18px_#3b342e] backdrop-blur-md sm:bottom-6 sm:p-4" role="status">
+    <div className="compare-tray fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-xl items-center gap-3 border border-[#d4bda9] bg-[#fffaf3]/95 p-3 shadow-[0_18px_45px_-18px_#3b342e] backdrop-blur-md sm:bottom-6 sm:p-4" role="status">
       <Scale size={20} className="shrink-0 text-[#a35f44]" />
+      <div className="compare-thumbs" aria-hidden="true">{selected.map(p=><Image key={p.id} src={p.image} alt="" width={35} height={35}/>)}</div>
       <span className="min-w-0 flex-1 text-sm font-medium text-[#43372e]">已選 {selected.length} / 3 款商品</span>
       <button type="button" onClick={clear} className="min-h-10 px-2 text-xs text-[#846f5e] hover:text-[#9b563b]">清空</button>
       <button type="button" onClick={() => setOpen(true)} className="min-h-10 bg-[#5B93C5] px-4 text-sm font-semibold text-white hover:bg-[#376F9F]">並排比較</button>

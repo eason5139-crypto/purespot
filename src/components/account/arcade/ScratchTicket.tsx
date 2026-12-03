@@ -63,7 +63,7 @@ export function ScratchTicket({ roundId, phase, outcome, onReveal, onScratch }: 
   const active = phase === "running" || phase === "scratching", done = phase === "result";
   return <div className="scratch-stage">
     <div className={`scratch-ticket ${active ? "is-active" : ""} ${done ? "is-revealed" : ""}`}>
-      <header className="scratch-ticket-head"><div><span className="scratch-edition"><PawPrint size={15} />毛孩好運收藏卡</span><h3>把好運<br />刮出來。</h3><p>每一張，都有一點小驚喜。</p></div><Image src="/images/arcade/companions-v1.webp" alt="抱著金色爪印硬幣的貓咪與柴犬" width={360} height={360} priority draggable={false} /></header>
+      <header className="scratch-ticket-head"><div><span className="scratch-edition"><PawPrint size={15} />毛孩好運收藏卡</span><h3>把好運<br />刮出來。</h3><p>小P幫你留了一點驚喜。</p></div><Image src="/images/experience/xiaop-companion.webp" alt="小P與爪印金幣" width={360} height={360} priority draggable={false} /></header>
       <div className="ticket-perforation"><span /><span /></div>
       <div className="scratch-window" data-revealed={done}>
         <div className="scratch-underlay" aria-hidden={!done}>
@@ -78,6 +78,6 @@ export function ScratchTicket({ roundId, phase, outcome, onReveal, onScratch }: 
       <footer className="scratch-ticket-foot"><span>{roundId === "preview" ? "選一張，開始今天的小幸運" : `No. ${roundId.slice(0, 8).toUpperCase()}`}</span><PawPrint size={15} /></footer>
     </div>
     <div className="scratch-tools"><span aria-live="polite">{done ? "已揭曉，獎勵已入帳" : active ? `已刮開 ${Math.min(100, Math.round(progress * 100))}%` : "買一張卡，再親手刮開"}</span><button type="button" disabled={phase !== "scratching"} onClick={reveal}>直接揭曉</button></div>
-    <div className="scratch-progress" role="progressbar" aria-label="刮卡進度" aria-valuenow={done ? 100 : Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${done ? 100 : Math.min(100, progress / REVEAL_AT * 100)}%` }} /></div>
+    <div className="scratch-progress" role="progressbar" aria-label="刮卡進度" aria-valuenow={done ? 100 : Math.min(100, Math.round(progress / REVEAL_AT * 100))} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${done ? 100 : Math.min(100, progress / REVEAL_AT * 100)}%` }} /></div>
   </div>;
 }

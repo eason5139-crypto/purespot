@@ -7,6 +7,7 @@ import { ArrowRight, Check, Layers3, ScanSearch, ShieldAlert, TestTube2 } from "
 import { useCatalogStore } from "@/store/useCatalogStore";
 import { petLabels, type Product } from "@/lib/types";
 import { awardStamp } from "@/lib/explorePassport";
+import { CareToolNav } from "./CareToolNav";
 
 type Layer = "ingredients" | "allergens" | "batches";
 const layerCopy: Record<Layer, { label: string; hint: string }> = {
@@ -46,7 +47,8 @@ export function IngredientLens({ initialSlug, initialCompareSlug = "" }: { initi
   if (!product) return <main className="page-shell py-20">目前沒有可查看的食品資料。</main>;
   const sameType = foods.filter((item) => item.type === product.type && item.id !== product.id);
   function chooseLayer(next: Layer) { const updated = visited.includes(next) ? visited : [...visited, next]; setLayer(next); setVisited(updated); if (updated.length === layers.length) awardStamp("lens"); }
-  return <main id="main-content" className="min-h-screen bg-[#f5f3ee] pb-24 text-[#263e50]">
+  return <main id="main-content" className="ingredient-experience min-h-screen bg-[#f5f3ee] pb-24 text-[#263e50]">
+    <div className="page-shell"><CareToolNav/></div>
     <section className="overflow-hidden bg-[#25445b] text-white"><div className="page-shell relative py-14 sm:py-20"><span className="text-xs font-bold tracking-[.22em] text-[#a8cfe7]">PURESPOT · EXPLORE WHAT'S INSIDE</span><h1 className="editorial-title mt-5 text-[clamp(2.35rem,9.5vw,4.5rem)] leading-[1.12]">從一張照片，<br/><em className="text-[#b8d8ed]">看見每一層選擇。</em></h1><p className="mt-6 max-w-xl text-sm leading-8 text-[#d8e6ef] sm:text-base">點選照片上的光點，依序看配方、已知過敏原與批次狀態。想比較時，把第二款放上工作桌。</p><ScanSearch className="pointer-events-none absolute -bottom-16 right-2 size-60 text-white/5 sm:size-80" strokeWidth={0.8}/></div></section>
     <div className="page-shell py-10"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-bold tracking-[.18em] text-[#5B93C5]">INGREDIENT LENS / 01—03</p><h2 className="editorial-title mt-3 text-3xl sm:text-4xl">今天想看哪一款？</h2></div><Link href="/transparency" className="text-sm font-semibold text-[#315F86] underline underline-offset-4">查看全部商品資訊</Link></div>
       <div className="mt-6 grid gap-3 sm:grid-cols-2"><label className="text-sm font-semibold">主要商品<select aria-label="選擇主要商品" value={product.slug} onChange={(event) => { setSlug(event.target.value); setCompareSlug(""); setVisited([]); setLayer("ingredients"); }} className="mt-2 block min-h-12 w-full rounded-xl border border-[#bed1de] bg-white px-4 text-sm">{foods.map((item) => <option key={item.id} value={item.slug}>{petLabels[item.type]} · {item.name}</option>)}</select></label><label className="text-sm font-semibold">並排比較<select aria-label="選擇比較商品" value={compareSlug} onChange={(event) => setCompareSlug(event.target.value)} className="mt-2 block min-h-12 w-full rounded-xl border border-[#bed1de] bg-white px-4 text-sm"><option value="">先專心看一款</option>{sameType.map((item) => <option key={item.id} value={item.slug}>{item.name}</option>)}</select></label></div>

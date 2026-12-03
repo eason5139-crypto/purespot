@@ -6,13 +6,13 @@ import {
   animate,
   motion,
   useMotionValue,
-  useReducedMotion,
 } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { Search, Pause, Play } from "lucide-react";
 import type { PublicAssistantSettings } from "@/lib/assistant";
 import { useAuthStore } from "@/store/useAuthStore";
 import "./little-p.css";
+import { useExperienceMotion } from "@/lib/experienceMotion";
 const AssistantPanel = dynamic(() => import("./AssistantPanel"), {
   ssr: false,
   loading: () => <div className="little-p-loading">小P正在打開搜尋本…</div>,
@@ -24,7 +24,7 @@ export function LittleP({
   initialSettings: PublicAssistantSettings | null;
 }) {
   const path = usePathname(),
-    reduce = useReducedMotion();
+    reduce = useExperienceMotion();
   const [settings, setSettings] = useState<PublicAssistantSettings | null>(
     initialSettings,
   );
@@ -40,6 +40,7 @@ export function LittleP({
     trigger = useRef<HTMLButtonElement>(null),
     popup = useRef<HTMLDivElement>(null);
   const x = useMotionValue(180);
+  const [railWidth, setRailWidth] = useState(0);
   const home = path === "/";
   const loadSettings = useCallback(async () => {
     try {
@@ -62,14 +63,19 @@ export function LittleP({
   }, [path]);
   useEffect(() => {
     if (!settings?.enabled || !rail.current) return;
+    const measure=()=>setRailWidth(rail.current?.clientWidth??0);
+    const observer=new ResizeObserver(measure);
+    observer.observe(rail.current);measure();
+    return()=>observer.disconnect();
+  },[settings?.enabled]);
+  useEffect(() => {
+    if (!settings?.enabled || !rail.current) return;
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let controls: ReturnType<typeof animate> | undefined;
-    const width = () => Math.max(0, (rail.current?.clientWidth ?? 0) - 154);
-    const observer = new ResizeObserver(() => {
-      x.set(Math.min(x.get(), width()));
-    });
-    observer.observe(rail.current);
+    // Reserve the cat button plus space for the separate pause control.
+    const width = () => Math.max(0, railWidth - 184);
+    x.set(Math.max(0,Math.min(x.get(),width())));
     if (!home || reduce || !settings.roaming) x.set(Math.min(180, width()));
     async function roam() {
       if (
@@ -116,7 +122,6 @@ export function LittleP({
       cancelled = true;
       clearTimeout(timer);
       controls?.stop();
-      observer.disconnect();
     };
   }, [
     home,
@@ -129,6 +134,7 @@ export function LittleP({
     settings?.roaming,
     settings?.walkPauseSeconds,
     x,
+    railWidth,
   ]);
   const place = useCallback(() => {
     const rect = trigger.current?.getBoundingClientRect();

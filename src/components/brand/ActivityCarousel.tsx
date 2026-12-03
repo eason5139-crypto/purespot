@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useExperienceMotion } from "@/lib/experienceMotion";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import type { SiteContent } from "@/lib/siteContent";
 
@@ -17,13 +18,14 @@ export function ActivityCarousel({ promotions, autoplay = true, intervalSeconds 
   selectedId?: string; preview?: boolean;
 }) {
   const [openSurveys,setOpenSurveys]=useState<string[]>([]);
+  const touchStart = useRef<{x:number;y:number} | null>(null);
   useEffect(()=>{if(preview)return;let active=true;void fetch('/api/surveys',{cache:'no-store'}).then(async r=>{if(!r.ok)return;const d=await r.json();if(active)setOpenSurveys(d.surveys.map((s:{id:string})=>s.id));}).catch(()=>{});return()=>{active=false;};},[preview]);
   const slides = preview ? promotions : promotions.filter((item) => item.enabled && (!item.href.startsWith('/surveys/')||openSurveys.includes(item.href.split('/')[2]??'')));
   const [activeId, setActiveId] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
   const [interacting, setInteracting] = useState(false);
   const [documentHidden, setDocumentHidden] = useState(false);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useExperienceMotion();
   const requestedId = selectedId ?? activeId;
   const index = Math.max(0, slides.findIndex((item) => item.id === requestedId));
   const current = slides[index];
@@ -64,8 +66,11 @@ export function ActivityCarousel({ promotions, autoplay = true, intervalSeconds 
         <motion.div key={current.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           transition={{ duration: reducedMotion ? 0 : .45 }} className="activity-slide"
           role="group" aria-roledescription="投影片" aria-label={`${index + 1} / ${slides.length}`}>
-          <div className="activity-image"><Image src={current.image} alt={current.title} fill priority={!preview && index === 0}
-            sizes="(max-width: 700px) 100vw, 60vw" className="object-cover" />
+          <div className="activity-image" onPointerDown={event=>{if(event.pointerType==="touch")touchStart.current={x:event.clientX,y:event.clientY};}}
+            onPointerUp={event=>{const start=touchStart.current;touchStart.current=null;if(!start||selectedId)return;const x=event.clientX-start.x,y=event.clientY-start.y;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.4)select(x<0?1:-1);}} onPointerCancel={()=>{touchStart.current=null;}}>
+            <Image src={current.image} alt={current.title} fill priority={!preview && index === 0}
+            sizes="(max-width: 700px) 100vw, 60vw" className={`object-cover ${current.mobileImage ? "activity-desktop-photo" : ""}`} style={{objectPosition:current.imagePosition??"center"}} />
+            {current.mobileImage && <Image src={current.mobileImage} alt={current.title} fill sizes="100vw" className="activity-mobile-photo object-cover" style={{objectPosition:current.imagePosition??"center"}}/>}
             <span className="activity-label">本期活動</span>
           </div>
           <div className="activity-copy">

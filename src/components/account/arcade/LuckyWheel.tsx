@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef } from "react";
-import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion } from "framer-motion";
+import { animate, motion, useMotionValue, useMotionValueEvent } from "framer-motion";
+import { useExperienceMotion } from "@/lib/experienceMotion";
 import { PawPrint } from "lucide-react";
 import { DEFAULT_ARCADE_CONFIG, type WheelConfig } from "@/lib/pointsArcadeConfig";
 import type { ArcadeOutcome } from "@/lib/arcade";
@@ -21,7 +22,7 @@ export function LuckyWheel({ wheel, phase, outcome, fast, disabled, onPlay, onSe
   wheel: WheelConfig; phase: GamePhase; outcome: ArcadeOutcome | null; fast: boolean; disabled: boolean;
   onPlay: () => void; onSettled: () => void; onTick: () => void;
 }) {
-  const reduce = useReducedMotion(), id = useId().replace(/:/g, "");
+  const reduce = useExperienceMotion(), id = useId().replace(/:/g, "");
   const rotation = useMotionValue(0), pointer = useMotionValue(0);
   const control = useRef<{ stop: () => void } | null>(null);
   const callbacks = useRef({ onSettled, onTick }); callbacks.current = { onSettled, onTick };

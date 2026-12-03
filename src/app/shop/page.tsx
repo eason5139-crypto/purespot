@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Storefront } from "@/components/shop/Storefront";
+import { CatalogStorefront as Storefront } from "@/components/shop/CatalogStorefront";
 import { readSiteContent } from "@/server/siteContentRepository";
 
 export const metadata: Metadata = {

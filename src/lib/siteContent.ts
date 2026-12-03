@@ -6,6 +6,8 @@ export const promotionSchema = z.object({
   title: z.string().trim().min(1).max(60),
   description: z.string().trim().min(1).max(180),
   image: mediaUrlSchema,
+  mobileImage: z.union([mediaUrlSchema, z.literal("")]).optional(),
+  imagePosition: z.enum(["left", "center", "right"]).optional(),
   ctaLabel: z.string().trim().min(1).max(30),
   href: z.string().regex(/^\/[a-z0-9/?=&-]*$/i, "請使用站內網址"),
   enabled: z.boolean(),

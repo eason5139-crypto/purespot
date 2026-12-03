@@ -11,7 +11,10 @@ import { useFavoritesStore } from "@/store/useFavoritesStore";
 import { syncSavedPets } from "@/lib/petCloudSync";
 import { syncCloudFavorites } from "@/lib/favoriteCloudSync";
 import { useCareStore } from "@/store/useCareStore";
+import { useExperienceMotion } from "@/lib/experienceMotion";
 export function Providers({ children }: { children: React.ReactNode }) {
+  const reducedMotion = useExperienceMotion();
+  useEffect(() => { document.documentElement.dataset.motion = reducedMotion ? "reduced" : "full"; }, [reducedMotion]);
   const [storageError, setStorageError] = useState(false);
   const [catalogError, setCatalogError] = useState(false);
   const [petSyncError, setPetSyncError] = useState(false);
@@ -58,7 +61,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, [userId]);
   return (
     <MotionConfig
-      reducedMotion="user"
+      reducedMotion={reducedMotion ? "always" : "never"}
       transition={{ type: "spring", stiffness: 300, damping: 28 }}
     >
       {storageError && (
