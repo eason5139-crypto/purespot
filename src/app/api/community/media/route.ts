@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { NextResponse } from "next/server";
 import { put } from "@vercel/blob";
+import { previewBlobPrefix } from "@/server/previewIsolation";
 import { requireUser } from "@/server/auth";
 import { ApiError, apiError, verifyOrigin } from "@/server/http";
 import { rateLimit } from "@/server/rateLimit";
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
     if (!ext) throw new ApiError(400, "只支援 PNG、JPG 或 WebP 圖片");
     const name = `${randomUUID()}.${ext}`;
     if (process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID) {
-      const blob = await put(`community/${userId}/${name}`, Buffer.from(bytes), { access: "public", contentType: ext === "jpg" ? "image/jpeg" : `image/${ext}` });
+      const blob = await put(`${previewBlobPrefix()}community/${userId}/${name}`, Buffer.from(bytes), { access: "public", contentType: ext === "jpg" ? "image/jpeg" : `image/${ext}` });
       return NextResponse.json({ url: blob.url }, { status: 201 });
     }
     if (process.env.VERCEL) throw new ApiError(503, "圖片服務暫時無法使用");

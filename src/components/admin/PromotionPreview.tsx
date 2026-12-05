@@ -40,7 +40,7 @@ export function PromotionPreview({ content, selectedId }: { content: SiteContent
       <label className="mt-3 flex items-center gap-2 text-xs text-[#526b7c]"><input type="checkbox" checked={playAll} onChange={(e) => setPlayAll(e.target.checked)} />播放全部啟用活動</label>
     </div>
     <div className="p-3 sm:p-5"><div ref={container} className="overflow-hidden"><div style={{ height: contentHeight * scale, width: width * scale }} className="mx-auto">
-      <div ref={canvas} className="home-campaign promotion-preview-canvas" style={{ width, transform: `scale(${scale})`, transformOrigin: "top left" }}>
+      <div ref={canvas} className="home-campaign play-campaign promotion-preview-canvas" style={{ width, transform: `scale(${scale})`, transformOrigin: "top left" }}>
         <ActivityCarousel key={`${playAll}-${width}`} promotions={content.promotions} preview={!playAll}
           selectedId={playAll ? undefined : selectedId} autoplay={playAll && content.promotionAutoplay} intervalSeconds={content.promotionIntervalSeconds} />
       </div>

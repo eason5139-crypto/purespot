@@ -11,6 +11,8 @@ import type { SiteContent } from "@/lib/siteContent";
 import type { PublicAssistantSettings } from "@/lib/assistant";
 import { useSiteContentPreview } from "@/lib/useSiteContentPreview";
 import { MotionToggle } from "@/components/experience/ExperienceMotion";
+import { SiteSoundProvider, SiteSoundControl } from "@/components/experience/SiteSound";
+import { CompanionWardrobe } from "@/components/assistant/CompanionWardrobe";
 
 const FOOTER_CRAFT_LINKS = [
   { no: "01", href: "/shop#bento-builder", label: "自選配餐盒" },
@@ -37,7 +39,7 @@ export function SiteChrome({
   if (isBackoffice) return <>{children}</>;
 
   return (
-    <div className={`public-site experience-site route-${path.split("/")[1] || "home"}`}>
+    <SiteSoundProvider><div className={`public-site experience-site playground-site route-${path.split("/")[1] || "home"}`}>
       <Navbar announcement={displayContent.announcement} assistant={assistant} />
       {children}
       <footer
@@ -95,6 +97,8 @@ export function SiteChrome({
       <OverlayHub />
       <FlyToCartLayer />
       <LiveSupportWidget />
-    </div>
+      <SiteSoundControl />
+      <CompanionWardrobe />
+    </div></SiteSoundProvider>
   );
 }

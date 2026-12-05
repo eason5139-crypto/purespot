@@ -1,0 +1,13 @@
+{
+  "xiaopStretch": {
+    "file": "/images/experience/xiaop-stretch-v1.webp",
+    "method": "built-in image generation; transparent alpha preserved; resized and encoded as WebP",
+    "reference": "/images/experience/xiaop-companion.webp",
+    "prompt": "Use case: illustration-story. Create a production website character animation key-pose asset, a new pose of the same natural hand-drawn Siamese cat in the reference image. Reference is identity and art style only. Keep cream fur, dark chocolate face ears paws and tail, delicate blue eyes, colored-pencil texture with fine warm natural lines. Entire cat in side three-quarter view doing a real feline morning stretch: front paws reaching forward on the floor, chest low, back legs standing and hips raised, long curved tail raised gently. Anatomically believable, friendly, calm, no human gestures. Head facing viewer slightly with relaxed eyes. A single whole cat, no coin, no clothes, no accessories, no words. Full body and tail comfortably inside the canvas, wide horizontal composition, ample transparent padding, genuinely transparent alpha background with no scene, no ground plane and no background color. Rich organic hand-drawn detail matching the reference, no flat vector shapes, no CGI, no glossy 3D or cartoon emoji. This is for a small moving website mascot named 小P."
+  },
+  "brandSticker": {
+    "file": "/images/playground/p-ticket.svg",
+    "method": "original code-native SVG brand paw sticker",
+    "interaction": "React Bits StickerPeel"
+  }
+}

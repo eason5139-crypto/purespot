@@ -43,6 +43,17 @@ SOFTWARE.
 
 ## Uiverse — satyamchaudharydev
 
+## React Bits — Playground components (December 2026)
+
+TiltedCard, ScrollVelocity and StickerPeel under src/components/reactbits are
+adapted from the official TypeScript/CSS registry at https://reactbits.dev/r/.
+Original project: https://github.com/DavidHDev/react-bits by David Haz.
+The original license is retained in licenses/react-bits-LICENSE.md.
+Local changes: strict indexed-access annotations, existing framer-motion imports,
+lazy loading and brand-specific consumer layouts. No Rive export is claimed.
+
+## Uiverse — existing button attribution
+
 The scoped .experience-primary arrow/shine/button treatment in experience.css
 is adapted from https://uiverse.io/satyamchaudharydev/rude-wolverine-24.
 

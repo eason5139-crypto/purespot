@@ -2,13 +2,18 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
-import {
-  animate,
-  motion,
-  useMotionValue,
-} from "framer-motion";
+import { animate, motion, useMotionValue } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { Search, Pause, Play } from "lucide-react";
+import { Search, Pause, Play, Heart, Shirt } from "lucide-react";
+import {
+  COMPANION_EVENT,
+  WARDROBE_EVENT,
+  reactWithP,
+  type CompanionReaction,
+} from "@/lib/playground";
+import { FLY_EVENT } from "@/lib/flyToCart";
+import { CompanionAccessory } from "./CompanionWardrobe";
+import type { CompanionSnapshot } from "@/lib/companion";
 import type { PublicAssistantSettings } from "@/lib/assistant";
 import { useAuthStore } from "@/store/useAuthStore";
 import "./little-p.css";
@@ -29,6 +34,11 @@ export function LittleP({
     initialSettings,
   );
   const userId = useAuthStore((s) => s.user?.id);
+  const [reaction, setReaction] = useState<CompanionReaction | null>(null),
+    [accessory, setAccessory] = useState("plain"),
+    [pose, setPose] = useState("sit");
+  const [look, setLook] = useState(0);
+  const reactionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [open, setOpen] = useState(false),
     [paused, setPaused] = useState(false),
     [walking, setWalking] = useState(false),
@@ -42,6 +52,37 @@ export function LittleP({
   const x = useMotionValue(180);
   const [railWidth, setRailWidth] = useState(0);
   const home = path === "/";
+  useEffect(() => {
+    const react = (kind: CompanionReaction) => {
+      if (reactionTimer.current) clearTimeout(reactionTimer.current);
+      setReaction(kind);
+      reactionTimer.current = setTimeout(() => setReaction(null), 2200);
+    };
+    const event = (e: Event) => react((e as CustomEvent).detail?.kind ?? "pet");
+    const cart = () => react("cart");
+    const outfit = (e: Event) => {
+      const data = (e as CustomEvent<CompanionSnapshot>).detail;
+      setAccessory(data.accessory);
+      setPose(data.pose);
+    };
+    window.addEventListener(COMPANION_EVENT, event);
+    window.addEventListener(FLY_EVENT, cart);
+    window.addEventListener("purespot:companion-equipped", outfit);
+    const timer = window.setInterval(() => {
+      if (!document.hidden && !open && !hovered) react("stretch");
+    }, 43000);
+    return () => {
+      window.removeEventListener(COMPANION_EVENT, event);
+      window.removeEventListener(FLY_EVENT, cart);
+      window.removeEventListener("purespot:companion-equipped", outfit);
+      clearInterval(timer);
+      if (reactionTimer.current) clearTimeout(reactionTimer.current);
+    };
+  }, [open, hovered]);
+  useEffect(() => {
+    setAccessory("plain");
+    setPose("sit");
+  }, [userId]);
   const loadSettings = useCallback(async () => {
     try {
       const r = await fetch("/api/assistant", { cache: "no-store" });
@@ -63,19 +104,20 @@ export function LittleP({
   }, [path]);
   useEffect(() => {
     if (!settings?.enabled || !rail.current) return;
-    const measure=()=>setRailWidth(rail.current?.clientWidth??0);
-    const observer=new ResizeObserver(measure);
-    observer.observe(rail.current);measure();
-    return()=>observer.disconnect();
-  },[settings?.enabled]);
+    const measure = () => setRailWidth(rail.current?.clientWidth ?? 0);
+    const observer = new ResizeObserver(measure);
+    observer.observe(rail.current);
+    measure();
+    return () => observer.disconnect();
+  }, [settings?.enabled]);
   useEffect(() => {
     if (!settings?.enabled || !rail.current) return;
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let controls: ReturnType<typeof animate> | undefined;
     // Reserve the cat button plus space for the separate pause control.
-    const width = () => Math.max(0, railWidth - 184);
-    x.set(Math.max(0,Math.min(x.get(),width())));
+    const width = () => Math.max(0, railWidth - 250);
+    x.set(Math.max(0, Math.min(x.get(), width())));
     if (!home || reduce || !settings.roaming) x.set(Math.min(180, width()));
     async function roam() {
       if (
@@ -84,6 +126,7 @@ export function LittleP({
         paused ||
         hovered ||
         focused ||
+        reaction ||
         reduce ||
         !settings?.roaming
       ) {
@@ -129,6 +172,7 @@ export function LittleP({
     paused,
     hovered,
     focused,
+    reaction,
     reduce,
     settings?.enabled,
     settings?.roaming,
@@ -198,7 +242,20 @@ export function LittleP({
           aria-expanded={open}
           aria-controls={open ? "little-p-dialog" : undefined}
           onPointerEnter={() => setHovered(true)}
-          onPointerLeave={() => setHovered(false)}
+          onPointerLeave={() => {
+            setHovered(false);
+            setLook(0);
+          }}
+          onPointerMove={(event) => {
+            if (reduce) return;
+            const r = event.currentTarget.getBoundingClientRect();
+            setLook(
+              Math.max(
+                -7,
+                Math.min(7, (event.clientX - r.left - r.width / 2) / 9),
+              ),
+            );
+          }}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           onClick={() => {
@@ -207,15 +264,58 @@ export function LittleP({
           }}
         >
           <span
+            className={`p-character ${reaction ? "p-react-" + reaction : ""} ${!walking ? "p-pose-" + pose : ""}`}
+            style={{ rotate: walking || reduce ? undefined : `${look}deg` }}
             aria-hidden="true"
-            className={`little-p-cat-art ${walking ? "is-walking" : "is-idle"}`}
-            style={{ transform: walking ? `scaleX(${direction})` : undefined }}
-          />
+          >
+            <span
+              className={`little-p-cat-art ${walking ? "is-walking" : reaction === "stretch" || pose === "stretch" ? "is-stretching" : "is-idle"}`}
+              style={{
+                transform: walking ? `scaleX(${direction})` : undefined,
+              }}
+            />
+            {!walking && reaction !== "stretch" && pose !== "stretch" && (
+              <CompanionAccessory id={accessory} />
+            )}
+            {reaction && (
+              <span className="p-reaction-bubble">
+                {reaction === "cart"
+                  ? "幫你收好囉"
+                  : reaction === "task"
+                    ? "今天也很棒"
+                    : reaction === "survey"
+                      ? "謝謝你告訴我"
+                      : reaction === "win"
+                        ? "好運到！"
+                        : reaction === "stretch"
+                          ? "伸個懶腰～"
+                          : "呼嚕呼嚕 ♡"}
+              </span>
+            )}
+          </span>
           <span className="little-p-cat-caption">
             <Search size={12} />
             問問小P
           </span>
         </motion.button>
+        <div className="p-rail-controls">
+          <button
+            type="button"
+            onClick={() => reactWithP("pet")}
+            aria-label="摸摸小P"
+          >
+            <Heart size={13} />
+            <span>摸摸</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(WARDROBE_EVENT))}
+            aria-label="打開小P的更衣間"
+          >
+            <Shirt size={13} />
+            <span>換裝</span>
+          </button>
+        </div>
         {home && settings.roaming && !reduce && (
           <button
             type="button"

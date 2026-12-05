@@ -31,13 +31,14 @@ function refreshLegacyArt(content: SiteContent): SiteContent {
 function usesBlob() {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 }
-function usesDurableContent() {return process.env.VERCEL==="1"||usesBlob();}
+function usesDurableContent() {return process.env.VERCEL==="1"||usesBlob()||Boolean(process.env.PURESPOT_PREVIEW_SCHEMA);}
 const contentKey="SITE_CONTENT:main";
 
 export async function readSiteContent(): Promise<SiteContent> {
   if(usesDurableContent()){
     const stored=await db.outboxEvent.findUnique({where:{dedupeKey:contentKey}});
     if(stored)return refreshLegacyArt(siteContentSchema.parse(stored.payload));
+    if(process.env.PURESPOT_PREVIEW_SCHEMA)return defaultSiteContent;
   }
   if (usesBlob()) {
     // Public Blob reads are CDN cached; useCache:false only bypasses private

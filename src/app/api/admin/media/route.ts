@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { NextResponse } from "next/server";
 import { list, put } from "@vercel/blob";
 import { requireAdminSession } from "@/server/adminAuth";
+import { previewBlobPrefix } from "@/server/previewIsolation";
 import { apiError, verifyOrigin, ApiError } from "@/server/http";
 
 export const runtime = "nodejs";
@@ -37,7 +38,7 @@ export async function GET() {
   try {
     await requireAdminSession();
     const uploaded = usesBlob()
-      ? (await list({ prefix: "media/", limit: 1000 })).blobs
+      ? (await list({ prefix: previewBlobPrefix()+"media/", limit: 1000 })).blobs
           .sort((a, b) => b.uploadedAt.getTime() - a.uploadedAt.getTime())
           .map((blob) => blob.url)
       : (await (async () => {
@@ -73,7 +74,7 @@ export async function POST(request: Request) {
     if (!extension) throw new ApiError(400, "只支援 PNG、JPG 或 WebP 圖片");
     const name = `${randomUUID()}.${extension}`;
     if (usesBlob()) {
-      const blob = await put(`media/${name}`, Buffer.from(bytes), {
+      const blob = await put(`${previewBlobPrefix()}media/${name}`, Buffer.from(bytes), {
         access: "public",
         contentType: extension === "jpg" ? "image/jpeg" : `image/${extension}`,
       });

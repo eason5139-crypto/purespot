@@ -1,4 +1,5 @@
 "use client";
+import { reactWithP } from "@/lib/playground";
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -63,6 +64,7 @@ export function PointsArcadeHub({ isLoggedIn, checkInStatus, arcadeTasks, onRequ
         };
       }>("/api/account/membership", jsonRequest("POST", { action: "check_in" }));
       feedback.win();
+      reactWithP("task");
       await onRefresh();
       toast.success(
         res.checkIn.isStreak7
@@ -97,6 +99,7 @@ export function PointsArcadeHub({ isLoggedIn, checkInStatus, arcadeTasks, onRequ
       );
       feedback.win();
       await onRefresh();
+      reactWithP("task");
       toast.success(`已領取「${task.title}」獎勵 +${task.points} 點`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "領取失敗");

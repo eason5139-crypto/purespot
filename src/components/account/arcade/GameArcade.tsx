@@ -14,6 +14,8 @@ import { GameCelebration } from "./GameCelebration";
 import { useGameSound } from "./useGameSound";
 import "./arcade.css";
 import "./lively-arcade.css";
+import "./playground-arcade.css";
+import { reactWithP } from "@/lib/playground";
 
 const games = [
   { key: "wheel", name: "幸運轉盤", hint: "轉出毛孩的好禮" },
@@ -56,6 +58,7 @@ export function GameArcade({ userId, onExit }: { userId: string; onExit: () => v
     if (mounted.current) setState(data as ArcadeState);
     return data as ArcadeState;
   }, []);
+  useEffect(()=>{const changed=()=>{if(!lock.current)void refresh().catch(()=>{});};window.addEventListener("purespot:points-changed",changed);return()=>window.removeEventListener("purespot:points-changed",changed);},[refresh]);
   useEffect(() => {
     mounted.current = true; const abort = new AbortController();
     setState(null); setError(""); lock.current = false;
@@ -78,7 +81,7 @@ export function GameArcade({ userId, onExit }: { userId: string; onExit: () => v
     if (!outcome || lastSettled.current === outcome.requestId || !mounted.current) return;
     lastSettled.current = outcome.requestId; lock.current = false; setPhase("result");
     setState(current => current ? { ...current, history: [outcome, ...current.history.filter(h => h.requestId !== outcome.requestId)].slice(0, 6) } : current);
-    sound.silence(); sound.cue(outcome.value ? "win" : "open"); if (outcome.value > 0) setCelebration(outcome.requestId);
+    sound.silence(); sound.cue(outcome.value ? "win" : "open"); if (outcome.value > 0) {setCelebration(outcome.requestId);reactWithP("win");}
   }, [outcome, sound.cue, sound.silence]);
   async function sendRound(input: ArcadePlayInput, retry = false) {
     const abort = new AbortController(); controller.current = abort;
@@ -130,7 +133,8 @@ export function GameArcade({ userId, onExit }: { userId: string; onExit: () => v
   const status = phase === "running" ? game === "scratch" ? "正在開卡，你可以先刮開銀色區域。" : game === "capsule" ? "彩球攪拌中，正在確認本回合結果…" : "轉盤已啟動，正在確認本回合結果…" : phase === "settling" ? game === "capsule" ? "扭蛋出球，準備打開！" : "好運快停下來了！" : phase === "scratching" ? "刮開銀色區域，或按「直接揭曉」。" : showResult ? `本回合獲得：${outcome.label}` : "先看看獎項，再挑一個喜歡的遊戲。";
 
   return <main id="main-content" className="game-app">
-    <div className="game-app-inner">
+    <div className="game-app-inner arcade-playground">
+      <div className="arcade-marquee" aria-hidden="true"><span>✦</span> 小P的毛孩街機 <span>✦</span></div>
       <header className="game-topbar"><button className="game-back" type="button" onClick={onExit}><ArrowLeft size={18} /><span>我的帳戶</span></button><div className="game-top-controls">{sound.controls}<label className="game-fast"><input type="checkbox" checked={fast} disabled={busy} onChange={e => setFast(e.target.checked)} /><Zap size={15} />快速開獎</label></div></header>
       <div className="game-heading"><div><span className="game-brand"><PawPrint size={17} />PURESPOT</span><h1>毛孩遊戲室<span className="game-title-dot">.</span></h1></div><div className="game-wallet" aria-label={state ? `可用點數 ${state.points} 點` : "正在讀取點數"}><span className="wallet-coin"><PawPrint size={23} /></span><div><span>我的點數</span><strong><AnimatedPoints value={state?.points ?? null} /><small>點</small></strong></div><button type="button" aria-label="更新點數" disabled={busy || syncing} onClick={() => void syncPoints()}><RefreshCw size={15} className={syncing ? "animate-spin" : ""} /></button></div></div>
       <nav className="game-tabs" role="tablist" aria-label="選擇遊戲">{games.map(g => <button key={g.key} id={`${tabId}-${g.key}`} role="tab" type="button" aria-selected={game === g.key} aria-controls={`${tabId}-panel`} disabled={busy || syncing} onClick={() => select(g.key)}>

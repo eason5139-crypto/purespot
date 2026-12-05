@@ -1,0 +1,289 @@
+.game-app:has(.arcade-playground) {
+  background: #c3dce8;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      #193b4d10 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 39px,
+      #193b4d10 40px
+    );
+  padding: 25px 0 55px;
+}
+.arcade-playground {
+  position: relative;
+}
+.arcade-marquee {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  max-width: 680px;
+  margin: 0 auto 26px;
+  border: 3px solid #193b4d;
+  border-radius: 18px;
+  background: #193b4d;
+  color: #ffefb6;
+  padding: 18px 25px;
+  font-size: clamp(22px, 3.5vw, 39px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  box-shadow:
+    inset 0 0 0 5px #e9cc73,
+    0 7px 0 #122d3c;
+  text-shadow: 0 0 13px #e5c77377;
+  transform: rotate(-1deg);
+}
+.arcade-marquee > span {
+  font-size: 28px;
+  color: #f7d56e;
+  animation: arcade-sign 2s ease-in-out infinite;
+}
+.arcade-playground .game-heading h1 {
+  font-family: inherit;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+.arcade-playground .game-tabs {
+  background: #193b4d;
+  border: 2px solid #193b4d;
+  border-radius: 20px;
+  box-shadow: 0 6px 0 #0e2a38;
+  padding: 9px;
+  gap: 10px;
+}
+.arcade-playground .game-tabs > button {
+  border: 1px solid #6e9fb5;
+  border-radius: 12px;
+  color: #eaf3f3;
+  background: #31586c;
+  min-height: 86px;
+}
+.arcade-playground .game-tabs > button[aria-selected="true"] {
+  color: #193b4d;
+  border-color: #f7d56e;
+}
+.arcade-playground .game-tab-background {
+  background: #f7d56e;
+  border-radius: 10px;
+}
+.arcade-playground .game-tab-label strong {
+  font-size: 18px;
+  font-weight: 850;
+}
+.arcade-playground .game-tab-label small {
+  color: inherit;
+  opacity: 0.85;
+}
+.arcade-playground .game-arena {
+  border: 3px solid #193b4d;
+  border-radius: 34px;
+  background: #fff7dc;
+  box-shadow:
+    0 11px 0 #193b4d,
+    0 17px 0 #6d9aaa;
+  padding-top: 35px;
+}
+.arcade-playground .game-arena:after {
+  inset: 10px;
+  border: 2px dashed #d7a953;
+  border-radius: 24px;
+  z-index: 0;
+  pointer-events: none;
+}
+.arcade-playground .game-arena:before {
+  background-image: radial-gradient(#dca45a50 1px, transparent 1px);
+  background-size: 19px 19px;
+  opacity: 0.7;
+}
+.arcade-playground .game-scene {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 12px 10px #193b4d20);
+}
+.arcade-playground .arena-title {
+  position: relative;
+  z-index: 1;
+}
+.arcade-playground .arena-title h2 {
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+.arcade-playground .game-play-button {
+  background: #397ea4;
+  border: 2px solid #193b4d;
+  box-shadow:
+    0 7px 0 #193b4d,
+    0 10px 0 #d5ac64;
+  border-radius: 14px;
+  font-weight: 850;
+  min-height: 64px;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.arcade-playground .game-play-button:hover:not(:disabled) {
+  background: #4a99c4;
+  transform: translateY(-2px);
+  box-shadow:
+    0 9px 0 #193b4d,
+    0 12px 0 #d5ac64;
+}
+.arcade-playground .game-play-button:active:not(:disabled) {
+  transform: translateY(6px);
+  box-shadow:
+    0 1px 0 #193b4d,
+    0 4px 0 #d5ac64;
+}
+.arcade-playground .game-action-row,
+.arcade-playground .game-status {
+  position: relative;
+  z-index: 1;
+}
+.arcade-playground .game-wallet {
+  background: #fffaf0;
+  border: 2px solid #193b4d;
+  box-shadow: 4px 5px 0 #193b4d;
+  border-radius: 16px;
+}
+.arcade-playground .game-result-panel {
+  background: #f7d56e;
+  border: 2px solid #193b4d;
+  border-radius: 25px;
+  box-shadow: 5px 6px 0 #193b4d;
+  min-height: 360px;
+}
+.arcade-playground .game-result-panel.has-result {
+  background: #fff9e6;
+  box-shadow:
+    inset 0 0 0 7px #f7d56e,
+    5px 6px 0 #193b4d;
+}
+.arcade-playground .game-intro > img {
+  max-height: 240px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 3px #193b4d18);
+}
+.arcade-playground .game-intro h3 {
+  font-size: 22px;
+  font-weight: 850;
+}
+.arcade-playground .game-intro-label {
+  border: 1px solid #193b4d;
+  background: #fffaf0;
+  color: #193b4d;
+  transform: rotate(-3deg);
+}
+.arcade-playground .game-history {
+  background: #fffaf0;
+  border: 2px solid #193b4d;
+  border-radius: 20px;
+  box-shadow: 4px 5px 0 #193b4d;
+}
+.arcade-playground .game-rules {
+  background: #fffaf0;
+  border: 1px solid #193b4d;
+  border-radius: 14px;
+  margin-top: 37px;
+}
+.arcade-playground .game-footer a,
+.arcade-playground .game-footer button {
+  background: #fffaf0;
+  border: 1px solid #193b4d;
+  border-radius: 99px;
+  padding: 9px 14px;
+  font-size: 12px;
+  transition: transform 0.2s;
+  box-shadow: 2px 2px 0 #193b4d;
+}
+.arcade-playground .game-footer a:hover,
+.arcade-playground .game-footer button:hover {
+  transform: translateY(-4px);
+}
+.arcade-playground .wheel-pools button {
+  border: 1px solid #193b4d;
+  background: #fffaf0;
+  border-radius: 99px;
+  box-shadow: 2px 2px 0 #193b4d;
+}
+.arcade-playground .wheel-pools button[aria-pressed="true"] {
+  background: #193b4d;
+  color: #fffaf0;
+}
+.arcade-playground .arena-capsule {
+  background: #e8efde;
+}
+.arcade-playground .arena-scratch {
+  background: #f3dfd0;
+}
+.arcade-playground .arena-scratch:after {
+  border-color: #ba7656;
+}
+.arcade-playground .result-medallion {
+  animation: arcade-award 0.7s cubic-bezier(0.2, 1.4, 0.5, 1) both;
+}
+@keyframes arcade-sign {
+  50% {
+    opacity: 0.5;
+    transform: rotate(30deg);
+  }
+}
+@keyframes arcade-award {
+  from {
+    transform: translateY(-30px) rotate(-20deg) scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (max-width: 700px) {
+  .arcade-marquee {
+    font-size: 25px;
+    padding: 16px 12px;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .arcade-marquee > span {
+    font-size: 20px;
+  }
+  .arcade-playground .game-tabs > button {
+    min-height: 74px;
+  }
+  .arcade-playground .game-tab-label strong {
+    font-size: 14px;
+  }
+  .arcade-playground .game-tab-label small {
+    font-size: 9px;
+  }
+  .arcade-playground .game-arena {
+    border-radius: 25px;
+  }
+  .arcade-playground .game-arena:after {
+    border-radius: 17px;
+    inset: 7px;
+  }
+  .arcade-playground .arena-title h2 {
+    font-size: 21px;
+  }
+  .arcade-playground .game-play-button {
+    min-height: 58px;
+  }
+  .arcade-playground .game-result-panel {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade-marquee > span,
+  .arcade-playground .result-medallion {
+    animation: none;
+  }
+}

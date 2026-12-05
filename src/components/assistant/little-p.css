@@ -1,5 +1,5 @@
 .little-p-rail {
-  height: 60px;
+  height: 70px;
   position: relative;
   background: linear-gradient(90deg, #fcfaf5, #f8f6f0 70%, #f4f5ef);
   border-bottom: 1px solid #e9e5db;
@@ -35,7 +35,7 @@
   left: 0;
   bottom: 0;
   width: 146px;
-  height: 60px;
+  height: 70px;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -533,7 +533,7 @@
 }
 @media (max-width: 640px) {
   .little-p-rail {
-    height: 54px;
+    height: 66px;
   }
   .little-p-rail-note {
     left: 12px;
@@ -543,7 +543,7 @@
     line-height: 1.6;
   }
   .little-p-cat-button {
-    height: 54px;
+    height: 66px;
   }
   .little-p-cat-art.is-idle {
     height: 55px;

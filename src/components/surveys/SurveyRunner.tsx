@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { reactWithP } from "@/lib/playground";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -51,7 +52,7 @@ export function SurveyRunner({
     } else {
       setBusy(true);
       try {
-        if (!preview) await onSubmit?.(answers);
+        if (!preview) {await onSubmit?.(answers);reactWithP("survey");}
         setComplete(true);
       } catch (e) {
         setError(e instanceof Error ? e.message : "送出失敗，請重試");

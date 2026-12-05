@@ -66,11 +66,11 @@ export function ActivityCarousel({ promotions, autoplay = true, intervalSeconds 
         <motion.div key={current.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           transition={{ duration: reducedMotion ? 0 : .45 }} className="activity-slide"
           role="group" aria-roledescription="投影片" aria-label={`${index + 1} / ${slides.length}`}>
-          <div className="activity-image" onPointerDown={event=>{if(event.pointerType==="touch")touchStart.current={x:event.clientX,y:event.clientY};}}
+          <div className="activity-image" onPointerDown={event=>{touchStart.current={x:event.clientX,y:event.clientY};event.currentTarget.setPointerCapture(event.pointerId);}}
             onPointerUp={event=>{const start=touchStart.current;touchStart.current=null;if(!start||selectedId)return;const x=event.clientX-start.x,y=event.clientY-start.y;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.4)select(x<0?1:-1);}} onPointerCancel={()=>{touchStart.current=null;}}>
-            <Image src={current.image} alt={current.title} fill priority={!preview && index === 0}
+            <Image src={current.image} alt={current.title} fill draggable={false} priority={!preview && index === 0}
             sizes="(max-width: 700px) 100vw, 60vw" className={`object-cover ${current.mobileImage ? "activity-desktop-photo" : ""}`} style={{objectPosition:current.imagePosition??"center"}} />
-            {current.mobileImage && <Image src={current.mobileImage} alt={current.title} fill sizes="100vw" className="activity-mobile-photo object-cover" style={{objectPosition:current.imagePosition??"center"}}/>}
+            {current.mobileImage && <Image src={current.mobileImage} alt={current.title} fill draggable={false} sizes="100vw" className="activity-mobile-photo object-cover" style={{objectPosition:current.imagePosition??"center"}}/>}
             <span className="activity-label">本期活動</span>
           </div>
           <div className="activity-copy">

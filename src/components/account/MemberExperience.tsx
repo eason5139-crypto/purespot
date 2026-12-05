@@ -76,6 +76,7 @@ export function MemberExperience({
     setError("");
     if (user) void load();
   }, [user?.id, load]);
+  useEffect(()=>{const refresh=()=>{void load();};window.addEventListener("purespot:points-changed",refresh);return()=>window.removeEventListener("purespot:points-changed",refresh);},[load]);
   async function exchange(id: string, action: "exchange_shop" | "redeem") {
     if (!user) {
       openAuth(true);

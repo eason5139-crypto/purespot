@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
+  distDir: process.env.PURESPOT_PREVIEW_SCHEMA && process.env.VERCEL !== "1" ? ".next-playground" : ".next",
   reactStrictMode: true,
   devIndicators: false,
   outputFileTracingRoot: process.cwd(),

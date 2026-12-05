@@ -4,6 +4,7 @@ import "@fontsource/noto-sans-tc/500.css";
 import "@fontsource/noto-sans-tc/600.css";
 import "./globals.css";
 import "./experience.css";
+import "./playground.css";
 import { Providers } from "@/components/providers";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { readSiteContent } from "@/server/siteContentRepository";

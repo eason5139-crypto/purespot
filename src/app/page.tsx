@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LivelyHomePage } from "@/components/brand/LivelyHomePage";
+import { PlaygroundHome } from "@/components/brand/PlaygroundHome";
 import { readSiteContent } from "@/server/siteContentRepository";
 
 export const metadata: Metadata = {
@@ -15,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  return <LivelyHomePage content={await readSiteContent()} />;
+  return <PlaygroundHome content={await readSiteContent()} />;
 }
