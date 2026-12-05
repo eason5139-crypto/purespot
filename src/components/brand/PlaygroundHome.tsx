@@ -26,6 +26,7 @@ import { useSiteContentPreview } from "@/lib/useSiteContentPreview";
 import { useExperienceMotion } from "@/lib/experienceMotion";
 import { COMPANION_EVENT, WARDROBE_EVENT, reactWithP } from "@/lib/playground";
 import type { SiteContent } from "@/lib/siteContent";
+import { useUiStore } from "@/store/useUiStore";
 
 const species = [
   { type: "CAT", name: "貓咪", position: "0% 0%", number: "01" },
@@ -34,6 +35,7 @@ const species = [
   { type: "RABBIT", name: "兔兔", position: "100% 100%", number: "04" },
 ];
 export function PlaygroundHome({ content }: { content: SiteContent }) {
+  const openCalculator = useUiStore((s) => s.openCalculator);
   const view = useSiteContentPreview(content),
     reduced = useExperienceMotion(),
     scene = useRef<HTMLElement>(null);
@@ -98,13 +100,16 @@ export function PlaygroundHome({ content }: { content: SiteContent }) {
       </div>
       <section id="home-hero" className="play-species page-shell">
         <div className="play-section-heading">
-          <h2>
-            今天，
-            <br />
-            <em>誰是主角？</em>
-          </h2>
+          <div>
+            <h2>
+              {view.heroTitle}
+              <br />
+              <em>{view.heroAccent}</em>
+            </h2>
+            <p className="play-hero-description">{view.heroDescription}</p>
+          </div>
           <Link href="/shop">
-            牠的好東西，這裡挑
+            {view.heroPrimaryLabel}
             <ArrowUpRight size={20} />
           </Link>
         </div>
@@ -132,7 +137,30 @@ export function PlaygroundHome({ content }: { content: SiteContent }) {
       <div className="page-shell">
         <ProductStudio />
       </div>
-      <section ref={scene} className="play-exploration">
+      <section id="our-approach" className="play-promises page-shell">
+        <div>
+          <h2>{view.benefitsTitle}</h2>
+          <p>{view.benefitsDescription}</p>
+        </div>
+        <div className="play-promise-list">
+          {[
+            [view.benefit1Title, view.benefit1Text],
+            [view.benefit2Title, view.benefit2Text],
+            [view.benefit3Title, view.benefit3Text],
+            [view.benefit4Title, view.benefit4Text],
+          ].map(([title, text], i) => (
+            <details key={i} open>
+              <summary>
+                <span>0{i + 1}</span>
+                {title}
+                <ArrowDown size={17} />
+              </summary>
+              <p>{text}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section id="home-exploration" ref={scene} className="play-exploration">
         <div className="page-shell exploration-layout">
           <div className="exploration-title">
             <span className="play-stamp">
@@ -166,7 +194,7 @@ export function PlaygroundHome({ content }: { content: SiteContent }) {
           <motion.div className="exploration-photo" style={{ y: photoY }}>
             <Image
               src={view.heroImage}
-              alt="毛孩一起生活的日常"
+              alt={view.heroImageAlt}
               fill
               sizes="(max-width:800px) 100vw,600px"
               className="object-cover"
@@ -205,6 +233,23 @@ export function PlaygroundHome({ content }: { content: SiteContent }) {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+      <section id="family-story" className="play-family-strip page-shell">
+        <div>
+          <Users size={32} />
+          <h2>{view.familyTitle}</h2>
+          <p>{view.familyDescription}</p>
+        </div>
+        <div className="family-strip-actions">
+          <Link href="/account?tab=family" className="play-button secondary">
+            和家人一起挑
+            <ArrowUpRight size={18} />
+          </Link>
+          <button type="button" onClick={() => openCalculator("__general__")}>
+            {view.heroSecondaryLabel}
+            <ArrowUpRight size={15} />
+          </button>
         </div>
       </section>
       <section className="play-members page-shell">
@@ -279,7 +324,7 @@ export function PlaygroundHome({ content }: { content: SiteContent }) {
           </button>
         </div>
       </section>
-      <section className="play-neighborhood">
+      <section id="community-story" className="play-neighborhood">
         <div className="page-shell neighborhood-layout">
           <div className="neighborhood-image">
             <Image
@@ -296,16 +341,8 @@ export function PlaygroundHome({ content }: { content: SiteContent }) {
               <Users size={23} />
               毛孩生活圈
             </span>
-            <h2>
-              聊聊牠，
-              <br />
-              也認識同路人。
-            </h2>
-            <p>
-              找同物種、同階段的日常，
-              <br />
-              分享、收藏，問問大家怎麼做。
-            </p>
+            <h2>{view.communityTitle}</h2>
+            <p>{view.communityDescription}</p>
             <Link href="/community" className="play-button">
               去生活圈走走
               <ArrowUpRight size={18} />
@@ -323,13 +360,12 @@ export function PlaygroundHome({ content }: { content: SiteContent }) {
           </div>
         </div>
       </section>
-      <section className="play-refill page-shell">
+      <section id="final-invitation" className="play-refill page-shell">
         <CalendarDays size={40} />
-        <h2>
-          下一包，
-          <br />
-          <em>照牠的步調送到。</em>
-        </h2>
+        <div>
+          <h2>{view.finalTitle}</h2>
+          <p>{view.finalDescription}</p>
+        </div>
         <Link href="/autoship" className="play-button secondary">
           安排定期配送
           <ArrowRight size={18} />

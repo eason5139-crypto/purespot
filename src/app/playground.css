@@ -1,4 +1,129 @@
 /* PURESPOT Playground: warm editorial photography, ink outlines and tactile controls. */
+.play-hero-description {
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 700px;
+  margin-top: 23px;
+  color: #486473;
+}
+.family-strip-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 25px;
+}
+.family-strip-actions > button {
+  font-size: 13px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  border-bottom: 1px solid #193b4d;
+  padding-bottom: 7px;
+}
+.play-refill > div {
+  flex: 1;
+}
+.play-refill > div > p {
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 700px;
+}
+.play-promises {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 60px;
+  padding-bottom: 85px;
+}
+.play-promises h2,
+.play-family-strip h2 {
+  font-size: clamp(26px, 3vw, 42px);
+  font-weight: 850;
+  line-height: 1.4;
+  letter-spacing: -0.045em;
+}
+.play-promises > div > p,
+.play-family-strip p {
+  font-size: 13px;
+  line-height: 1.9;
+  margin-top: 18px;
+}
+.play-promise-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.play-promise-list details {
+  border-top: 1px solid #193b4d;
+  padding-top: 14px;
+}
+.play-promise-list summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  list-style: none;
+}
+.play-promise-list summary > span {
+  font-size: 13px;
+  font-weight: 800;
+  color: #3d8ec2;
+}
+.play-promise-list summary > svg {
+  margin-left: auto;
+  flex: none;
+  transition: transform 0.2s;
+}
+.play-promise-list details[open] summary > svg {
+  transform: rotate(180deg);
+}
+.play-promise-list details > p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #4b6570;
+  margin-top: 12px;
+}
+.play-family-strip {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  padding: 50px 0 0;
+}
+.play-family-strip > div {
+  flex: 1;
+}
+.play-family-strip h2 {
+  margin-top: 15px;
+}
+.play-family-strip .play-button {
+  flex: none;
+}
+@media (max-width: 700px) {
+  .play-promises {
+    grid-template-columns: 1fr;
+    gap: 27px;
+    padding-bottom: 55px;
+  }
+  .play-promise-list {
+    gap: 24px 18px;
+  }
+  .play-promise-list summary {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .play-promise-list details > p {
+    font-size: 11px;
+  }
+  .play-family-strip {
+    display: block;
+    padding-top: 38px;
+  }
+  .play-family-strip .play-button {
+    margin-top: 25px;
+    font-size: 13px;
+  }
+}
 .playground-site {
   --play-ink: #193b4d;
   --play-blue: #3d8ec2;
