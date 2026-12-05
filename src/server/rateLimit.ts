@@ -2,6 +2,8 @@ import "server-only";
 import { createHash, randomUUID } from "node:crypto";
 import { ApiError } from "./http";
 import { db } from "./db";
+import { Prisma } from "@prisma/client";
+import { rateLimitTable } from "./previewIsolation";
 const local = new Map<string, { count: number; expires: number }>();
 export async function rateLimit(
   identity: string,
@@ -44,7 +46,7 @@ export async function rateLimit(
   if (process.env.NODE_ENV === "production") {
     try {
       const rows = await db.$queryRaw<{ count: number }[]>`
-        INSERT INTO "OutboxEvent"
+        INSERT INTO ${Prisma.raw(rateLimitTable())}
           ("id", "dedupeKey", "type", "payload", "attempts", "availableAt", "processedAt", "createdAt")
         VALUES
           (${randomUUID()}, ${key}, 'RATE_LIMIT', '{}'::jsonb, 1,
