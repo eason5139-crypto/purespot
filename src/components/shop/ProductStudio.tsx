@@ -69,7 +69,9 @@ export function ProductInspect({
               altText={product.name}
               radius={28}
               rotateAmplitude={reduced ? 0 : 10}
-              scaleOnHover={1.04}
+              scaleOnHover={reduced ? 1 : 1.04}
+              intro={!reduced}
+              gyroscope={!reduced}
               glare={0.16}
               showTooltip={false}
             >
@@ -348,7 +350,9 @@ export function ProductStudio() {
                   radius={30}
                   showTooltip={false}
                   glare={0.12}
-                  scaleOnHover={1.05}
+                  scaleOnHover={reduced ? 1 : 1.05}
+                  intro={!reduced}
+                  gyroscope={!reduced}
                 ></TiltedCard>
               </motion.div>
             </AnimatePresence>

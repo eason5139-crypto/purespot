@@ -54,7 +54,9 @@ export function CatalogProductCard({ product }: { product: Product }) {
           showTooltip={false}
           radius={18}
           glare={0.12}
-          scaleOnHover={1.04}
+          scaleOnHover={reduced ? 1 : 1.04}
+          intro={!reduced}
+          gyroscope={!reduced}
         >
           <Link
             href={`/products/${product.slug}`}

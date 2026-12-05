@@ -293,7 +293,7 @@ export function PlaygroundHome({ content }: { content: SiteContent }) {
             className={`play-p-portrait ${pHappy ? "is-happy" : ""}`}
           />
           <div className="play-brand-sticker">
-            <StickerPeel
+            {reduced ? <Image src="/images/playground/p-ticket.svg" alt="" width={108} height={108} className="static-brand-sticker"/> : <StickerPeel
               imageSrc="/images/playground/p-ticket.svg"
               width={108}
               rotate={12}
@@ -304,7 +304,7 @@ export function PlaygroundHome({ content }: { content: SiteContent }) {
               intro={!reduced}
               shadowIntensity={0.25}
               initialPosition="center"
-            />
+            />}
           </div>
           <button
             type="button"
